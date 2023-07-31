@@ -196,13 +196,13 @@ Outra prática que é preferível ser evitada, é aninhar RequestProvider. Mas s
 
 | Nome| Descrição |
 |--- |--- |
-| **loading** |  |
-| **failed** |  |
-| **error** |  |
-| **data** |  |
-| **action** |  |
-| **labelHelper** |  |
-| **errorMessage** |  |
+| **loading** | `Boolean`<br /> Representa o estado "carregando" da requisição |
+| **failed** | `Boolean`<br /> Representa o estado "falha" da requisição, <br />quando algum erro ocorreu e não foi possível concluir a requisição |
+| **error** | `Object`<br /> Retorno da requisição (`response.error`) em caso de falha |
+| **data** | `Object`<br /> Retorno da requisição (`response.data`) em caso de sucesso |
+| **action** | `Function`<br /> Função que chama o service passado por prop |
+| **labelHelper** | `String`<br /> Retorna um fallback caso o estado `loading` esteja<br /> `true` |
+| **errorMessage** | `String`<br /> Retorna a primeira mensagem de erro da requisição<br /> ou uma mensagem de erro genérica caso ocorra algum erro<br /> na requisição |
 
 ### Eventos
 
