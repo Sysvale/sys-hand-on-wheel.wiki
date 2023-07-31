@@ -1,6 +1,6 @@
 ## Guia de uso
 
-- **Como definir o RequestProvider e invocar a action?**
+- #### **Como definir o RequestProvider e invocar a action?**
 
 Primeiramente deve-se definir o *provider*, tal qual representado a seguir:
 
@@ -180,17 +180,17 @@ Outra prática que é preferível ser evitada, é aninhar RequestProvider. Mas s
 |--- |--- |--- |
 | **service** <br /> *`required`* | `Function`<br /> Função que define o serviço (requisição definida com o axios)<br /> que será chamado quando o provider for acionado | undefined |
 | **payload** <br /> | `Object`<br /> Define os parâmetros que serão passados na requisição ao <br /> acionar o provider | { } |
-| **payloadResolver** <br /> | `Function`<br /> Por padrão as chaves do payload são convertidas <br /> para `snake_case` padrão usado no backend. Caso deseje manipular <br /> as informações do payload que serão enviados na requisição <br /> pode-se utilizar essa prop | (data) => convertKeysToSnakeCase(data) |
-| **dataResolver** <br /> | `Function`<br /> | (data) => convertKeysToCamelCase(data) |
-| **successSwalConfig** <br /> | `Object`<br /> | ( ) => SUCCESS_SWAL_DEFAULT_CONFIG |
-| **errorSwalConfig** <br /> | `Object`<br /> | ( ) => ERROR_SWAL_DEFAULT_CONFIG  |
-| **errorFeedbackResolver** <br /> | `Function`<br /> | null |
-| **successFeedbackResolver** <br /> | `Function`<br /> | null |
-| **showSuccessFeedback** <br /> | `Boolean`<br /> | false |
-| **hideErrorFeedback** <br /> | `Boolean`<br /> | false |
-| **immediate** <br /> | `Boolean`<br /> | false |
-| **forceResetError** <br /> | `Boolean`<br /> | false |
-| **initialData** <br /> | `Object`<br /> | null |
+| **payloadResolver** <br /> | `Function`<br /> Por padrão as chaves do payload são convertidas para <br />`snake_case` padrão usado no backend. Caso deseje <br />manipular as informações do payload que serão enviados <br />na requisição pode-se utilizar essa prop. | (data) => convertKeysToSnakeCase(data) |
+| **dataResolver** <br /> | `Function`<br /> Por padrão as chaves do `response.data` que vem em `snake_case`<br /> do backend são convertivas em `camelCase`, padrão usado <br />no frontend. Caso deseje manipular as informações do data <br />que serão retornadas na requisição pode-se utilizar essa prop. | (data) => convertKeysToCamelCase(data) |
+| **successSwalConfig** <br /> | `Object`<br /> Configuração do alerta (swal) para a mensagem de sucesso. | ( ) => SUCCESS_SWAL_DEFAULT_CONFIG |
+| **errorSwalConfig** <br /> | `Object`<br /> Configuração do alerta (swal) para a mensagem de erro. | ( ) => ERROR_SWAL_DEFAULT_CONFIG  |
+| **errorFeedbackResolver** <br /> | `Function`<br /> Define como deve se dá o feedback de erro.<br /> Quando setado o alerta padrão não é exibido. | null |
+| **successFeedbackResolver** <br /> | `Function`<br /> Define como deve se dá o feedback de <br />sucesso. Quando setado o alerta padrão não é exibido. | null |
+| **showSuccessFeedback** <br /> | `Boolean`<br /> Quando setado como `true` exibe um alerta<br /> padrão de sucesso | false |
+| **hideErrorFeedback** <br /> | `Boolean`<br /> Quando setado como `true` omite o alerta de<br /> erro padrão | false |
+| **immediate** <br /> | `Boolean`<br /> Quando setada como `true` essa prop aciona o service<br /> ao montar o componente | false |
+| **forceResetError** <br /> | `Boolean`<br /> Quando muda seu valor para `true` força o <br />objeto `error` a ser resetado | false |
+| **initialData** <br /> | `Object`<br />  | null |
 
 ### Slots
 
