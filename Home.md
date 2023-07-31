@@ -18,7 +18,7 @@ Para chamar o *service* programaticamente invoque a *action* do RequestProvider 
 
 O evento `@success` possui um parâmetro que é o retorno da requisição. Para exibir o resultado no console, por exemplo, pode-se adicionar o método `handleGetCitiesSuccess(data) { console.log(data); }` no script.
 
-- **Como eu faço para enviar uma requisição com payload?**
+- #### **Como eu faço para enviar uma requisição com payload?**
 
 É possível enviar uma `payload` na requisição setando esse atributo na definição do *provider*, tal qual apresentado abaixo:
 
@@ -33,7 +33,7 @@ O evento `@success` possui um parâmetro que é o retorno da requisição. Para 
 </show-request-provider>
 ```
 
-- **Como eu acesso os estados da requisição com o SHOW?**
+- #### **Como eu acesso os estados da requisição com o SHOW?**
 
 É possível enviar uma `payload` na requisição setando esse atributo na definição do *provider*, tal qual apresentado abaixo:
 
@@ -60,7 +60,7 @@ O evento `@success` possui um parâmetro que é o retorno da requisição. Para 
 
 Usualmente é utilizado apenas o `loading` dessa forma e a falha é tratado por um *handler* do evento `@error` emitido pelo RequestProvider.
 
-- **Como eu personalizo a mensagem de sucesso da requisição?**
+- #### **Como eu personalizo a mensagem de sucesso da requisição?**
 
 Por padrão o RequestProvider não exibe uma mensagem de sucesso, cabendo ao desenvolvedor setar o `showSuccessFeedback` como `true` para exibir o alerta padrão do componente, ou um personalizado pela configuração `successSwalConfig`. Ainda há outra opção, que é lidar com isso de forma externa ao componente no *handler* do `@success`.
 
@@ -79,7 +79,7 @@ Por padrão o RequestProvider não exibe uma mensagem de sucesso, cabendo ao des
 
 A maneira mais usual é utilizar o `showSuccessFeedback` enviando a configuração do alerta tal qual apresentado acima.
 
-- **Como eu personalizo a mensagem de erro da requisição?**
+- #### **Como eu personalizo a mensagem de erro da requisição?**
 
 O padrão do RequestProvider é exibir um alerta em caso de falha. Esse alerta pode ser ocultado,  utilizando a prop `hideErrorFeedback` como `true`, ou personalizado utilizando o `errorSwalConfig`. Outra alternativa é lidar com isso de forma externa ao componente no *handler* do `@error`.
 
@@ -104,7 +104,7 @@ O padrão do RequestProvider é exibir um alerta em caso de falha. Esse alerta p
 
 Usualmente o erro é exibido como o padrão do RequestProvider mesmo. Em alguns casos a falha da requisição não impede o usuário de seguir o fluxo então o feedback é ocultado, e nenhuma configuração adicional é feita.
 
-- **Como fazer requisição imediatamente após montar o componente?**
+- #### **Como fazer requisição imediatamente após montar o componente?**
 
 Como mencionado no início para invocar a ação do *service*, deve se chamar a `action`` do RequestProvider, seja utilizando `$refs`` ou definindo como `v-slot`. Mas no caso em que a requisição deve ser feita logo que o componente é montado é possível utilizar a prop `immediate`. tal qual apresentado abaixo:
 
@@ -119,7 +119,7 @@ Como mencionado no início para invocar a ação do *service*, deve se chamar a 
 </show-request-provider>
 ```
 
-- **Como definir o service dinamicamente?**
+- #### **Como definir o service dinamicamente?**
 
 Em casos que o service muda de acordo com alguma condição mas o conteúdo padrão é o mesmo é possível definir o service como um método que retorna um método, como a seguir:
 
@@ -149,7 +149,7 @@ export default {
 
 Mas vale observar que é uma melhor prática que a criação e a edição sejam feitos em componentes/páginas separadas.
 
-- **Como utilizar os RequestProvider aninhado?**
+- #### **Como utilizar os RequestProvider aninhado?**
 
 Outra prática que é preferível ser evitada, é aninhar RequestProvider. Mas se necessário você pode fazer isso prestando bastante atenção aos escopos de cada slot.
 
